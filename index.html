@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoZ AI · eCore-HPC Studio — Среда разработки (Трактор)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MZ</div>
+        <div>
+          <div class="brand-title">MotoZ · eCore-HPC</div>
+          <div class="brand-sub">Lead Dev · Tractor PDM</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-section">Проект и ТЗ</div>
+        <button class="nav-btn active" data-tab="overview">
+          <span class="ico">📊</span><span>Обзор и Аудит</span>
+          <span class="nav-pill danger" id="pill-p0">2 P0</span>
+        </button>
+        <button class="nav-btn" data-tab="brief">
+          <span class="ico">📋</span><span>Бриф (Трактор)</span>
+          <span class="nav-pill new" id="pill-brief">0/6</span>
+        </button>
+        <button class="nav-btn" data-tab="configurator">
+          <span class="ico">🛠️</span><span>Конструктор блока</span>
+          <span class="nav-pill">ТЗ</span>
+        </button>
+
+        <div class="nav-section">Эталон 0921A01</div>
+        <button class="nav-btn" data-tab="pinout">
+          <span class="ico">🔌</span><span>Карта пинов</span>
+          <span class="nav-pill">124</span>
+        </button>
+        <button class="nav-btn" data-tab="photos">
+          <span class="ico">📷</span><span>Фото и Чертежи</span>
+          <span class="nav-pill">5</span>
+        </button>
+        <button class="nav-btn" data-tab="power">
+          <span class="ico">⚡</span><span>Питание и Нагрузка</span>
+          <span class="nav-pill">22F/10R</span>
+        </button>
+
+        <div class="nav-section">ПО и Управление</div>
+        <button class="nav-btn" data-tab="sim">
+          <span class="ico">🧪</span><span>Симулятор и Тесты</span>
+          <span class="nav-pill">C99</span>
+        </button>
+        <button class="nav-btn" data-tab="docs">
+          <span class="ico">📁</span><span>Задачи, RFI и Доки</span>
+          <span class="nav-pill" id="pill-tasks">10</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="unit-tag">
+          <span id="conn-mode-lbl"><span class="dot-pulse"></span>API активен</span>
+          <span>S/N 0010637A0310</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" style="flex:1;" id="btn-theme">🌙 Тёмная тема</button>
+          <a class="btn btn-sm" href="https://github.com/mokoaibot/motoz-ai" target="_blank" rel="noopener" title="Открыть репозиторий GitHub">GitHub ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="btn-menu">☰</button>
+          <div>
+            <h1 id="page-title">Обзор эталона и Аудит безопасности</h1>
+            <div class="topbar-sub" id="page-sub">HYTOP eCore-HPC (Controller-0921A01) · Образец S/N 0010637A0310 → база для нового блока заказчика</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="btn-open-brief">💬 Сообщение разработчику</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- TAB 1: OVERVIEW & AUDIT -->
+        <section id="tab-overview" class="tab-panel">
+          <div class="alert-banner">
+            <div class="alert-ico">⚠️</div>
+            <div style="flex:1;">
+              <h3>Критическое предупреждение перед включением образца S/N 0010637A0310!</h3>
+              <p>
+                В мануале указано <b>24VCC</b> (9–36 В), однако на ваших реальных фотографиях под крышкой установлены
+                <b>12-вольтовые реле Hongfa HFV16 12-H1TY-R (70A NO)</b> и 5 микрореле класса <b>14VDC</b> (итого <b>8 реле</b> вместо 10).
+                Также у блока <b>НЕТ защиты от переполюсовки</b> на клеммах E1/E3.
+                Первый запуск образца — строго от ЛБП <b>12.0 В с ограничением 0.5–1.0 А</b>!
+              </p>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="switchTab('photos')">Смотреть на фото →</button>
+          </div>
+
+          <div class="info-banner">
+            <div>
+              <h3>🚜 Шаг №1: собрать требования у заказчика по трактору</h3>
+              <p>Готов <b>бриф заказчика</b> в 3 форматах: 10 коротких вопросов для Telegram/звонка, интерактивная анкета (8 блоков) и готовый файл <b>Word (.docx)</b> с шаблоном таблицы нагрузок трактора.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0;">
+              <button class="btn btn-primary" onclick="switchTab('brief')">📋 Открыть бриф →</button>
+              <a class="btn js-dl-blank-docx" href="./api/download/brief-docx?mode=blank">⬇ Скачать .docx</a>
+            </div>
+          </div>
+
+          <div class="grid-6">
+            <div class="kpi">
+              <div class="kpi-label">Всего пинов</div>
+              <div class="kpi-val">124</div>
+              <div class="kpi-sub">20 не было в таблице</div>
+            </div>
+            <div class="kpi accent">
+              <div class="kpi-label">Входы / Выходы</div>
+              <div class="kpi-val">27 / 52</div>
+              <div class="kpi-sub">48 п/п + 4 группы реле</div>
+            </div>
+            <div class="kpi amber">
+              <div class="kpi-label">Реле / Предохр.</div>
+              <div class="kpi-val">10 / 22</div>
+              <div class="kpi-sub">На фото: 8 реле (12V!)</div>
+            </div>
+            <div class="kpi danger">
+              <div class="kpi-label">Находки аудита</div>
+              <div class="kpi-val">12</div>
+              <div class="kpi-sub">2 крит. (P0), 5 выс. (P1)</div>
+            </div>
+            <div class="kpi ok">
+              <div class="kpi-label">C99 Unit-тесты</div>
+              <div class="kpi-val">36/36</div>
+              <div class="kpi-sub">0 ошибок, -Werror</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Память / Цикл</div>
+              <div class="kpi-val">10 мс</div>
+              <div class="kpi-sub">1MB Flash · 8KB FRAM</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Что хорошего берём из eCore-HPC</h2>
+                  <p class="card-desc">Проверенные инженерные решения эталона</p>
+                </div>
+                <span class="badge b-ok">СОХРАНЯЕМ</span>
+              </div>
+              <ul style="margin:0; padding-left:18px; color:var(--ink-2); display:grid; gap:7px; font-size:13px;">
+                <li><b>Формат «2-в-1» (PDM + ECU):</b> силовой распредблок с реле/предохранителями и программируемый контроллер в одном корпусе сокращают жгуты машины.</li>
+                <li><b>4-портовый хаб CAN1 (D, A, F, P):</b> удобные 6-пин отводы с питанием 5A + GND для дисплея, джойстика и диагностики.</li>
+                <li><b>Двойное реле K1A + K1B (Power-Hold):</b> ключ зажигания <code>F4</code> включает <code>K1A</code>, а МК держит <code>K1B</code> для безопасного сохранения данных в <b>FRAM</b> после выключения.</li>
+                <li><b>Универсальные каналы:</b> 10 AI (12 бит: 0–5В / 4–20мА / 0–30кОм), 4 двунаправленных IO, 8 токовых <code>PWMI</code> и 4 полных <b>H-моста</b>.</li>
+                <li><b>Сухое реле K8:</b> полностью изолированный контакт + катушка для нестандартных цепей.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Что исправляем в нашем новом блоке</h2>
+                  <p class="card-desc">Слабые места мануала и схемы 0921A01</p>
+                </div>
+                <span class="badge b-p1">УЛУЧШАЕМ</span>
+              </div>
+              <ul style="margin:0; padding-left:18px; color:var(--ink-2); display:grid; gap:7px; font-size:13px;">
+                <li><b>Защита от переполюсовки + Load Dump:</b> ставим Ideal Diode (LM74800 + MOSFET) и TVS по ISO 16750-2 (у эталона защиты нет).</li>
+                <li><b>Честные 12 / 24 В:</b> исключаем риск сжечь 12В-катушки реле при 24В (DC/DC на катушки или Smart eFuse / PROFET).</li>
+                <li><b>Координация защит:</b> в эталоне <code>F3=30A</code> стоит перед реле <code>K3=20A</code> — в нашем блоке строго <i>I</i><sub>пред</sub> ≤ <i>I</i><sub>реле</sub>.</li>
+                <li><b>Независимые реле:</b> разделяем спаренные на схеме обмотки <code>K4</code> и <code>K5</code>.</li>
+                <li><b>Реальный токовый бюджет:</b> вместо узкого места <code>FU-50A</code> и <code>K1 (20A)</code> закладываем силовую шину под реальный ток машины + опцию <b>IP67</b> (Deutsch / AMPSEAL).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Реестр находок аудита (мануал PDF + реальные фото)</h2>
+                <p class="card-desc">12 выявленных расхождений, рисков и пробелов документации</p>
+              </div>
+              <div class="pills" id="audit-filters">
+                <button class="pill active" data-sev="ALL">Все (12)</button>
+                <button class="pill" data-sev="P0_CRITICAL">🔴 P0 Критично</button>
+                <button class="pill" data-sev="P1_HIGH">🟠 P1 Высокий</button>
+                <button class="pill" data-sev="P2_MEDIUM">🔵 P2 Средний</button>
+                <button class="pill" data-sev="RESOLVED_IN_SSOT">✅ Закрыто в SSOT</button>
+              </div>
+            </div>
+            <div id="audit-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 1.5: TRACTOR CUSTOMER BRIEF -->
+        <section id="tab-brief" class="tab-panel hidden">
+          <div class="sticky-summary">
+            <div class="sum-stats" style="align-items:center;">
+              <div class="sum-stat">
+                <span>Критичные P0</span>
+                <strong id="brf-p0-cnt" style="color:var(--red);">0 / 6</strong>
+              </div>
+              <div class="sum-stat" style="min-width:170px;">
+                <span>Заполнено (<span id="brf-pct">0%</span>)</span>
+                <div class="gauge-track" style="height:10px; margin-top:5px;">
+                  <div class="gauge-fill" id="brf-bar" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="pills" id="brf-mode-pills">
+                <button class="pill active" data-bmode="express">⚡ 10 вопросов (Telegram)</button>
+                <button class="pill" data-bmode="full">📋 Полная анкета (8 блоков)</button>
+              </div>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <a class="btn btn-sm js-dl-blank-docx" href="./api/download/brief-docx?mode=blank">⬇ Пустой .docx</a>
+              <button class="btn btn-sm" id="btn-brf-dl-filled">⬇ Заполненный</button>
+              <button class="btn btn-blue btn-sm" id="btn-brf-sync">🔄 В Конструктор</button>
+              <button class="btn btn-primary btn-sm" id="btn-brf-save">💾 Сохранить</button>
+            </div>
+          </div>
+
+          <!-- Express mode -->
+          <div id="brf-view-express">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">⚡ Короткий бриф для первого сообщения (Telegram / WhatsApp / Email)</h2>
+                  <p class="card-desc">Уже учитывает, что это трактор, и вежливо подсвечивает нашу находку по 12В-реле (показывает заказчику, что мы реально разобрались в образце!)</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-primary" id="btn-copy-express">📋 Скопировать текст заказчику</button>
+                  <a class="btn js-dl-blank-docx" href="./api/download/brief-docx?mode=blank">📎 Прикрепить Word (.docx)</a>
+                </div>
+              </div>
+              <textarea class="textarea" id="brf-express-text" rows="16" style="font-size:13px; line-height:1.55;"></textarea>
+
+              <h3 style="margin:18px 0 4px; font-size:14px;">Шпаргалка для звонка: зачем мы задаём каждый из 6 главных (P0) вопросов</h3>
+              <div class="why-grid">
+                <div class="why-item">
+                  <strong>1. Pin-to-pin или новый корпус?</strong>
+                  <span>Если нужно вставить в существующий жгут — мы привязаны к негерметичным разъёмам TE (IP54) и габариту 272×197 мм. Если корпус свой — можем дать IP67 и Deutsch/AMPSEAL.</span>
+                </div>
+                <div class="why-item">
+                  <strong>2. Почему на фото 12В реле (`HFV16 12-H1TY-R`), а в PDF 24В?</strong>
+                  <span>У многих тракторов сеть 12 В (часто со стартером 24 В!). Подача 24 В на 12В катушку сжигает реле. Нужно знать, какую бортсеть проектируем.</span>
+                </div>
+                <div class="why-item">
+                  <strong>3. Реальный суммарный ток блока</strong>
+                  <span>В мануале на входе FU-50A, а сумма ветвей 277 A (шпильки M8 на 250 A). От тока зависит толщина меди PCB (2–3 oz, 4 или 6 слоёв) и цена идеального диода.</span>
+                </div>
+                <div class="why-item">
+                  <strong>4. Кабина (сухо) или подкапотка / рама?</strong>
+                  <span>Под мойку Кёрхером, грязь и удобрения IP54 не выживет. Переход на IP67 меняет тип корпуса, прокладки и добавляет ~15% к цене разъёмов.</span>
+                </div>
+                <div class="why-item">
+                  <strong>5. Реле+предохранители vs гибрид / Smart eFuse?</strong>
+                  <span>В тракторах механизаторы любят быстро менять копеечный предохранитель в поле. Зато Smart eFuse даёт сброс с приборки и контроль обрыва каждой фары/клапана.</span>
+                </div>
+                <div class="why-item">
+                  <strong>6. Кто пишет логику (C vs CODESYS)?</strong>
+                  <span>Если мы пишем логику на C/FreeRTOS — ниже цена MCU и нет лицензии. Если заказчик хочет сам править алгоритмы — нужен runtime CODESYS (лицензия на каждый блок).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Interactive 8-block questionnaire -->
+          <div id="brf-view-full" class="hidden">
+            <div class="card mb-12">
+              <div class="card-head" style="margin-bottom:10px;">
+                <div>
+                  <h2 class="card-title">Контакты и объект</h2>
+                  <p class="card-desc">Заполняйте прямо во время созвона с заказчиком — затем нажмите «Сохранить» или «Скачать заполненный .docx»</p>
+                </div>
+              </div>
+              <div class="grid-4">
+                <div><label style="font-size:11.5px; font-weight:650;">Компания заказчика</label><input class="input" id="bm-company" placeholder="ООО / Завод..." /></div>
+                <div><label style="font-size:11.5px; font-weight:650;">Контактное лицо</label><input class="input" id="bm-person" placeholder="Иван Петров, гл. электрик" /></div>
+                <div><label style="font-size:11.5px; font-weight:650;">Телефон / Telegram / Email</label><input class="input" id="bm-info" placeholder="+375..." /></div>
+                <div><label style="font-size:11.5px; font-weight:650;">Модель трактора</label><input class="input" id="bm-model" placeholder="Серия / л.с." /></div>
+              </div>
+            </div>
+
+            <div id="brf-sections"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CUSTOM BLOCK CONFIGURATOR -->
+        <section id="tab-configurator" class="tab-panel hidden">
+          <div class="sticky-summary">
+            <div class="sum-stats">
+              <div class="sum-stat"><span>Оценка пинов</span><strong id="cfg-est-pins">124</strong></div>
+              <div class="sum-stat"><span>Напряжение</span><strong id="cfg-est-volt">12/24V</strong></div>
+              <div class="sum-stat"><span>Защита IP</span><strong id="cfg-est-ip">IP67</strong></div>
+              <div class="sum-stat"><span>Багов эталона закрыто</span><strong id="cfg-est-fixes" style="color:var(--green);">5 / 5</strong></div>
+              <div class="sum-stat"><span>Индекс BOM vs эталон</span><strong id="cfg-est-bom">~1.25×</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm" id="btn-cfg-reset">↺ Как у эталона</button>
+              <button class="btn btn-blue btn-sm" id="btn-cfg-copy">📋 Скопировать в чат</button>
+              <button class="btn btn-primary btn-sm" id="btn-cfg-save">💾 Сохранить ТЗ</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Passport -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">1. Паспорт проекта заказчика</h2>
+                  <p class="card-desc">Базовый контекст влияет на выбор компонентов и корпуса</p>
+                </div>
+              </div>
+              <div style="display:grid; gap:11px;">
+                <div>
+                  <label style="font-size:12px; font-weight:650; display:block; margin-bottom:4px;">Название нашего блока</label>
+                  <input class="input" id="cfg-name" type="text" placeholder="Например: PowerCore-100 v1.0" />
+                </div>
+                <div>
+                  <label style="font-size:12px; font-weight:650; display:block; margin-bottom:4px;">Куда ставится (машина / установка)</label>
+                  <input class="input" id="cfg-domain" type="text" placeholder="Трактор, погрузчик, комбайн, спецтехника, генератор..." />
+                </div>
+                <div class="grid-3">
+                  <div>
+                    <label style="font-size:12px; font-weight:650; display:block; margin-bottom:4px;">Тираж (шт/год)</label>
+                    <input class="input" id="cfg-vol" type="text" />
+                  </div>
+                  <div>
+                    <label style="font-size:12px; font-weight:650; display:block; margin-bottom:4px;">Целевой BOM ($)</label>
+                    <input class="input" id="cfg-bom" type="text" />
+                  </div>
+                  <div>
+                    <label style="font-size:12px; font-weight:650; display:block; margin-bottom:4px;">Температура</label>
+                    <select class="select" id="cfg-temp">
+                      <option value="-30..+70 °C">-30…+70 °C (как эталон)</option>
+                      <option value="-40..+85 °C">-40…+85 °C (Automotive)</option>
+                      <option value="-40..+105 °C">-40…+105 °C (под капот)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lead Dev Live Architecture Recommendation -->
+            <div class="card" style="background:var(--surface-2);">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">💡 Рекомендация Главного разработчика</h2>
+                  <p class="card-desc">Автоматически пересчитывается под ваш выбор</p>
+                </div>
+                <span class="badge b-teal">AUTO-ARCH</span>
+              </div>
+              <div id="cfg-recommendations" style="display:grid; gap:8px; font-size:12.8px;"></div>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">2. Питание, топология коммутации и корпус</h2>
+                <p class="card-desc">Главные отличия от eCore-HPC 0921A01</p>
+              </div>
+            </div>
+
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:7px;">Бортовое напряжение</div>
+            <div class="choice-grid mb-12" data-field="target_voltage">
+              <div class="choice-card" data-val="12v">
+                <strong>12 В DC (9–16 В)</strong>
+                <small>Легковая / малая спецтехника, реле 12В (как ваш образец 0010637A0310).</small>
+              </div>
+              <div class="choice-card" data-val="24v">
+                <strong>24 В DC (18–32 В)</strong>
+                <small>Грузовики, дорожная и сельхозтехника, реле 24В.</small>
+              </div>
+              <div class="choice-card" data-val="dual_12_24v">
+                <strong>Универсал 12 / 24 В</strong>
+                <small>Один блок на любую технику (9–36 В), DC/DC на катушки или eFuse.</small>
+              </div>
+            </div>
+
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:7px;">Архитектура силовой коммутации</div>
+            <div class="choice-grid mb-12" data-field="switching_topology">
+              <div class="choice-card" data-val="classic_relays">
+                <strong>Классика (реле + пред.)</strong>
+                <small>Как eCore-HPC: дешёвый ремонт в поле, прозрачная крышка, но крупнее и IP54/65.</small>
+              </div>
+              <div class="choice-card" data-val="hybrid_relays_efuse">
+                <strong>Гибрид (реле + eFuse)</strong>
+                <small>Крупные нагрузки ≥30A на реле, остальные — умные ключи с контролем тока по CAN.</small>
+              </div>
+              <div class="choice-card" data-val="full_solid_state">
+                <strong>Полный Smart PDM</strong>
+                <small>Без мех. реле и плавких пред.: PROFET/VIPower, программный сброс, макс. IP67 и ресурс.</small>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:7px;">Степень защиты IP</div>
+                <div class="choice-grid" data-field="ip_rating">
+                  <div class="choice-card" data-val="IP54"><strong>IP54</strong><small>В кабину / под кожух (как эталон)</small></div>
+                  <div class="choice-card" data-val="IP65"><strong>IP65</strong><small>Защита от струй, крышка с прокладкой</small></div>
+                  <div class="choice-card" data-val="IP67"><strong>IP67</strong><small>Улица / мойка / грязь, герметичные разъёмы</small></div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:7px;">Семейство разъёмов</div>
+                <div class="choice-grid" data-field="connector_family">
+                  <div class="choice-card" data-val="te_unsealed"><strong>TE (как эталон)</strong><small>Совместимость со жгутом eCore, unsealed</small></div>
+                  <div class="choice-card" data-val="deutsch_ampseal"><strong>AMPSEAL / Deutsch</strong><small>Стандарт спецтехники IP67 (DT/DTM/AMPSEAL)</small></div>
+                  <div class="choice-card" data-val="superseal_molex"><strong>Superseal / MX150</strong><small>Компактные герметичные IP67</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin:16px 0 7px;">Обязательные исправления дефектов эталона</div>
+            <div class="grid-3">
+              <label class="check-row"><input type="checkbox" id="chk-rpp" /><div><strong>Защита от переполюсовки</strong><small>Закрывает AUD-002 (Ideal Diode)</small></div></label>
+              <label class="check-row"><input type="checkbox" id="chk-ld" /><div><strong>Load Dump ISO 16750-2</strong><small>Мощный TVS на входе KL30</small></div></label>
+              <label class="check-row"><input type="checkbox" id="chk-k45" /><div><strong>Раздельные реле K4 / K5</strong><small>Закрывает AUD-007 (независимо от МК)</small></div></label>
+              <label class="check-row"><input type="checkbox" id="chk-f3k3" /><div><strong>Координация Iпред ≤ Iреле</strong><small>Закрывает AUD-005 (F3 30A > K3 20A)</small></div></label>
+              <label class="check-row"><input type="checkbox" id="chk-bus" /><div><strong>Усиленная шина (≥150A)</strong><small>Закрывает AUD-006 (узкий FU-50A)</small></div></label>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">3. Каналы входов/выходов и связи (сравнение с eCore-HPC)</h2>
+                <p class="card-desc">Нажмите + / – чтобы изменить количество. Справа показана разница (Δ) относительно эталона.</p>
+              </div>
+            </div>
+            <div class="grid-3" id="cfg-channels-grid"></div>
+          </div>
+
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">4. Платформа MCU и ПО</h2>
+                  <p class="card-desc">Кто и как будет программировать логику машины</p>
+                </div>
+              </div>
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:7px;">Микроконтроллер</div>
+              <div class="choice-grid mb-12" data-field="mcu_platform">
+                <div class="choice-card" data-val="stm32h7_freertos"><strong>STM32H7 / G4</strong><small>Быстрая разработка, доступность, FreeRTOS, CAN-FD</small></div>
+                <div class="choice-card" data-val="nxp_s32k3"><strong>NXP S32K3</strong><small>Automotive AEC-Q100, ECC, HSM security</small></div>
+                <div class="choice-card" data-val="infineon_aurix"><strong>Infineon AURIX</strong><small>Если требуется ASIL-B/C/D (функциональная безопасность)</small></div>
+                <div class="choice-card" data-val="codesys_plc"><strong>CODESYS Runtime</strong><small>Заказчик сам пишет логику на ST/FBD/LD</small></div>
+              </div>
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:7px;">Основной протокол CAN</div>
+              <div class="choice-grid" data-field="can_protocol">
+                <div class="choice-card" data-val="j1939"><strong>SAE J1939</strong><small>Стандарт спецтехники (250/500 kbps)</small></div>
+                <div class="choice-card" data-val="canopen"><strong>CANopen</strong><small>Промавтоматика / EDS / PDO</small></div>
+                <div class="choice-card" data-val="custom_dbc"><strong>Свой DBC / UDS</strong><small>Лёгкий кастом + прошивка UDS</small></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">5. Особые пожелания заказчика</h2>
+                  <p class="card-desc">Напишите своими словами, что именно просит изменить заказчик</p>
+                </div>
+              </div>
+              <textarea class="textarea" id="cfg-notes" rows="9" placeholder="Например: нужен 100% pin-to-pin по габаритам, добавить Bluetooth для диагностики с телефона, 2 канала RS485 под датчики уровня, убрать RS232, сделать цену ниже $180..."></textarea>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+                <button class="btn btn-primary" onclick="saveSpec()">💾 Сохранить в docs/05_CUSTOMER_SPEC_DRAFT.md</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: INTERACTIVE PINOUT MAP -->
+        <section id="tab-pinout" class="tab-panel hidden">
+          <div class="pinout-layout">
+            <div class="ecu-svg-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:13px;">Кликабельный корпус eCore-HPC</strong>
+                <button class="btn btn-sm" id="btn-conn-all">Все 124</button>
+              </div>
+              <div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:10px;">Нажмите на любой разъём (A–P, E1/E3), чтобы отфильтровать его контакты.</div>
+              <div id="ecu-svg-container"></div>
+              <div id="conn-card" style="margin-top:12px; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; font-size:12px;"></div>
+            </div>
+
+            <div>
+              <div id="pin-inspector" class="inspector-box hidden"></div>
+
+              <div class="card">
+                <div class="card-head" style="margin-bottom:10px;">
+                  <div style="flex:1; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <input class="input" id="pin-search" type="text" placeholder="Поиск: F4, KL15, CAN1, PWMI, RS232, H2, C11, 30A..." style="max-width:340px;" />
+                    <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer; font-weight:600;">
+                      <input type="checkbox" id="pin-only-warn" style="accent-color:var(--amber-border);" />
+                      ⚠️ Только расхождения / нет в таблице
+                    </label>
+                  </div>
+                  <span class="badge b-teal" id="pin-count-badge">124 пина</span>
+                </div>
+
+                <div class="pills mb-12" id="pin-cat-pills"></div>
+
+                <div class="table-wrap" style="max-height:600px; overflow-y:auto;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Пин</th>
+                        <th>Порт</th>
+                        <th>Тип</th>
+                        <th>Индекс схемы</th>
+                        <th>Ток / Порог</th>
+                        <th>Цепь / Пред.</th>
+                        <th>Наш сигнал</th>
+                        <th>Статус</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pin-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PHOTO TEARDOWN & SCHEMATICS -->
+        <section id="tab-photos" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Визуальный разбор образца S/N 0010637A0310 и чертежей из PDF</h2>
+                <p class="card-desc">Нажимайте на цветные маркеры на фотографиях — справа откроется инженерное пояснение</p>
+              </div>
+              <div class="pills" id="photo-tabs">
+                <button class="pill active" data-img="angle">📷 Фото 1 (ракурс)</button>
+                <button class="pill" data-img="top">📷 Фото 2 (сверху)</button>
+                <button class="pill" data-img="diagram">📐 Блок-схема (стр. 8)</button>
+                <button class="pill" data-img="conns">🔌 Разъёмы (стр. 4)</button>
+                <button class="pill" data-img="dims">📏 Габариты CAD (стр. 9)</button>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr); gap:18px; align-items:start;">
+              <div>
+                <div class="photo-stage" id="photo-stage">
+                  <img id="photo-img" src="./media/unit_angle.jpg" alt="Hardware view" />
+                  <div id="photo-hotspots"></div>
+                </div>
+                <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-muted);">
+                  <span id="photo-caption">Реальный образец S/N 0010637A0310</span>
+                  <a id="photo-open-raw" href="./media/unit_angle.jpg" target="_blank">Открыть оригинал в новой вкладке ↗</a>
+                </div>
+              </div>
+
+              <div id="photo-notes-panel" style="display:grid; gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: POWER & LOAD BUDGET -->
+        <section id="tab-power" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Упрощённая схема шин питания (по стр. 8 мануала)</h2>
+                <p class="card-desc">Как ток идёт от клеммы E3 (+) к постоянной шине KL30, коммутируемой KL15 и сухому реле K8</p>
+              </div>
+            </div>
+            <div id="power-svg-wrap" style="overflow-x:auto;"></div>
+          </div>
+
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Калькулятор токового бюджета (Python backend)</h2>
+                  <p class="card-desc">Двигайте ползунки — расчёт идёт через <code>tools/load_budget.py</code></p>
+                </div>
+              </div>
+
+              <div class="pills mb-12">
+                <button class="pill" onclick="applyLoadPreset('typical')">Типовой режим</button>
+                <button class="pill" onclick="applyLoadPreset('afterrun')">⚠️ After-Run (только K1B)</button>
+                <button class="pill" onclick="applyLoadPreset('k3fault')">🔴 Перегрузка K3 (25A!)</button>
+                <button class="pill" onclick="applyLoadPreset('zero')">Сброс в 0</button>
+              </div>
+
+              <div style="display:flex; gap:14px; flex-wrap:wrap; padding:10px 12px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; margin-bottom:12px; font-size:12.5px; font-weight:650;">
+                <label style="cursor:pointer;"><input type="checkbox" id="lb-k1a" checked /> K1A замкнуто (KL15 / 20A)</label>
+                <label style="cursor:pointer;"><input type="checkbox" id="lb-k1b" checked /> K1B замкнуто (MCU hold / 20A)</label>
+                <label>Напряжение:
+                  <select id="lb-volt" class="select" style="width:auto; display:inline; padding:3px 8px; margin-left:4px;">
+                    <option value="12">12 В (как реле на фото)</option>
+                    <option value="24">24 В (по мануалу)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div id="lb-sliders"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Результат проверки защит</h2>
+                  <p class="card-desc">Сверка с FU-50A, лимитом K1A/K1B и контактами реле</p>
+                </div>
+                <span class="badge b-ok" id="lb-status">OK</span>
+              </div>
+
+              <div class="grid-2 mb-12">
+                <div class="kpi"><div class="kpi-label">Общий ток E3</div><div class="kpi-val" id="lb-main-a">0 A</div><div class="kpi-sub">Мощность: <span id="lb-watts">0 Вт</span></div></div>
+                <div class="kpi"><div class="kpi-label">Шина VCC_SW (K1)</div><div class="kpi-val" id="lb-sw-a">0 A</div><div class="kpi-sub">Лимит K1: <span id="lb-k1-lim">40 A</span></div></div>
+              </div>
+
+              <div class="gauge">
+                <div class="gauge-top"><span>Главный предохранитель FU (по схеме)</span><span id="g-fu-txt">0 / 50 A</span></div>
+                <div class="gauge-track"><div class="gauge-fill" id="g-fu-fill" style="width:0%"></div></div>
+              </div>
+              <div class="gauge mt-12">
+                <div class="gauge-top"><span>Реле коммутации K1A + K1B (VCC_SW)</span><span id="g-k1-txt">0 / 40 A</span></div>
+                <div class="gauge-track"><div class="gauge-fill" id="g-k1-fill" style="width:0%"></div></div>
+              </div>
+              <div class="gauge mt-12">
+                <div class="gauge-top"><span>Реле K3 (ECU PWR: F3=30A, но реле 20A!)</span><span id="g-k3-txt">0 / 20 A</span></div>
+                <div class="gauge-track"><div class="gauge-fill" id="g-k3-fill" style="width:0%"></div></div>
+              </div>
+
+              <div id="lb-alerts" style="margin-top:16px; display:grid; gap:8px;"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <h2 class="card-title mb-12">Справочник: 10 реле (K9 пропущено в мануале)</h2>
+              <div class="table-wrap"><table id="relays-table"></table></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title mb-12">Справочник: 22 предохранителя (FU + F1..F19 + F7a/F8a)</h2>
+              <div class="table-wrap" style="max-height:420px; overflow-y:auto;"><table id="fuses-table"></table></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: HIL SIMULATOR & LIVE CI TESTS -->
+        <section id="tab-sim" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Интерактивный HIL-симулятор прошивки (логика <code>ecore_power_sm.c</code> + <code>ecore_diag.c</code>)</h2>
+                <p class="card-desc">Наглядно показывает, как наш код защищает 12В-реле, сохраняет данные в FRAM через K1B и гасит КЗ</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <select class="select" id="sim-profile" style="width:auto; padding:5px 10px;">
+                  <option value="12">Профиль 12V Safe (OV > 16.0V)</option>
+                  <option value="24">Профиль 24V (OV > 32.5V)</option>
+                </select>
+                <button class="btn btn-sm" id="btn-sim-reset">↺ Сброс DTC</button>
+              </div>
+            </div>
+
+            <div class="fsm-strip mb-12" id="sim-fsm">
+              <div class="fsm-node active" data-st="OFF">OFF</div>
+              <span class="fsm-arrow">→</span>
+              <div class="fsm-node" data-st="WAKE_DEBOUNCE">WAKE_DEBOUNCE</div>
+              <span class="fsm-arrow">→</span>
+              <div class="fsm-node" data-st="PRECHECK">PRECHECK</div>
+              <span class="fsm-arrow">→</span>
+              <div class="fsm-node" data-st="RUN">RUN</div>
+              <span class="fsm-arrow">→</span>
+              <div class="fsm-node afterrun" data-st="AFTERRUN_SAVE">AFTERRUN_SAVE</div>
+              <span class="fsm-arrow">|</span>
+              <div class="fsm-node fault" data-st="SAFE_FAULT">SAFE_FAULT</div>
+            </div>
+
+            <div class="grid-3">
+              <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--surface-2);">
+                <strong style="font-size:12.5px; display:block; margin-bottom:8px;">Питание и Зажигание</strong>
+                <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" id="btn-sim-kl15">🔑 Включить KL15 (пин F4)</button>
+                <div style="font-size:12px; display:flex; justify-content:space-between; margin-bottom:4px;">
+                  <span>Напряжение E3 (Vbat):</span><strong class="mono" id="sim-vbat-lbl">12.5 В</strong>
+                </div>
+                <input type="range" id="sim-vbat" min="7" max="34" step="0.5" value="12.5" style="width:100%; accent-color:var(--accent);" />
+                <div style="display:flex; gap:6px; margin-top:8px;">
+                  <button class="btn btn-sm" onclick="setSimVbat(12.5)">12.5V</button>
+                  <button class="btn btn-sm btn-danger" onclick="setSimVbat(24.0)">⚡ 24.0V</button>
+                  <button class="btn btn-sm btn-amber" onclick="setSimVbat(8.5)">8.5V</button>
+                </div>
+                <div style="margin-top:10px; font-size:11.5px; font-family:var(--font-mono); color:var(--ink-2);">
+                  K1A: <b id="sim-k1a">OPEN</b> · K1B: <b id="sim-k1b">OPEN</b> · FRAM boots: <b id="sim-boots">1</b>
+                </div>
+              </div>
+
+              <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--surface-2);">
+                <strong style="font-size:12.5px; display:block; margin-bottom:8px;">Выходы и H-мост H2 (G10/G13)</strong>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                  <button class="btn btn-sm" id="btn-sim-doh0">DOH C12: OFF</button>
+                  <button class="btn btn-sm" id="btn-sim-doh1">DOH G5: OFF</button>
+                </div>
+                <div style="font-size:12px; margin-bottom:4px;">H-мост H2 (защита реверса 20мс): <strong class="mono" id="sim-hbr-lbl">COAST</strong></div>
+                <div style="display:flex; gap:6px; margin-bottom:10px;">
+                  <button class="btn btn-sm" onclick="cmdSimHbr('COAST')">COAST</button>
+                  <button class="btn btn-sm" onclick="cmdSimHbr('FWD')">▶ FWD</button>
+                  <button class="btn btn-sm" onclick="cmdSimHbr('REV')">◀ REV</button>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-sm btn-danger" onclick="injectSimFault('SC_GND')">⚡ КЗ на GND (C12)</button>
+                  <button class="btn btn-sm btn-amber" onclick="injectSimFault('OC')">✂️ Обрыв (G5)</button>
+                </div>
+              </div>
+
+              <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--surface-2);">
+                <strong style="font-size:12.5px; display:block; margin-bottom:6px;">Активные коды ошибок (DTC)</strong>
+                <div id="sim-dtcs" style="font-size:12px; min-height:95px; max-height:130px; overflow-y:auto;"></div>
+              </div>
+            </div>
+
+            <div class="mt-12">
+              <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Живой лог шины CAN1 (250 kbps · 29-bit J1939 PropB · ID <code>0x18FF0130</code>)</div>
+              <div class="terminal" id="sim-can-log" style="max-height:175px;">[ожидание включения KL15 (нажмите кнопку выше)...]</div>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Реальный запуск CI-инструментов на сервере (workspace)</h2>
+                <p class="card-desc">Выполняет настоящие команды <code>python3 tools/gen_bsp.py</code> и <code>make -C firmware test</code> (gcc C99)</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-blue" id="btn-run-bsp">▶ Запустить gen_bsp.py</button>
+                <button class="btn btn-primary" id="btn-run-tests">▶ Прогнать C-тесты (gcc)</button>
+              </div>
+            </div>
+            <div class="terminal" id="ci-output">Нажмите любую кнопку выше, чтобы запустить валидатор SSOT или скомпилировать и прогнать 36 C99 unit-тестов.</div>
+          </div>
+        </section>
+
+        <!-- TAB 7: BACKLOG & DOCS -->
+        <section id="tab-docs" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Доска задач проекта (Sprint Board)</h2>
+                <p class="card-desc">Нажмите на статус карточки, чтобы перенести её. Все изменения сохраняются в <code>tasks/backlog.json</code>.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-task">+ Добавить задачу / вопрос</button>
+            </div>
+            <div id="add-task-form" class="hidden mb-12" style="padding:12px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; display:grid; grid-template-columns:1fr 140px 90px auto; gap:8px; align-items:end;">
+              <div><label style="font-size:11.5px; font-weight:650;">Задача / требование заказчика</label><input class="input" id="nt-title" placeholder="Например: Уточнить ток стартера и нужна ли защита IP67" /></div>
+              <div><label style="font-size:11.5px; font-weight:650;">Спринт</label><input class="input" id="nt-sprint" value="Sprint 1 · Custom Spec" /></div>
+              <div><label style="font-size:11.5px; font-weight:650;">Приор.</label><select class="select" id="nt-prio"><option>P0</option><option selected>P1</option><option>P2</option></select></div>
+              <button class="btn btn-primary" id="btn-save-task">Сохранить</button>
+            </div>
+            <div class="kanban" id="kanban-board"></div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Документация, RFI, DBC и сгенерированный код</h2>
+                <p class="card-desc">Все файлы проекта доступны прямо здесь</p>
+              </div>
+              <button class="btn btn-sm" id="btn-copy-doc">📋 Скопировать файл</button>
+            </div>
+            <div class="pills mb-12" id="doc-pills"></div>
+            <div id="doc-viewer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Brief / Communication Helper Modal -->
+  <div class="modal-backdrop" id="brief-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:15.5px;">💬 Готовое сообщение для Главного разработчика</strong>
+          <div style="font-size:12px; color:var(--ink-muted);">Собрано автоматически из вашего Конструктора, назначенных пинов и задач</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeBriefModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 8px; font-size:12.5px; color:var(--ink-2);">
+          Скопируйте текст ниже и вставьте в наш чат — я сразу получу все ваши правки, обновлю архитектуру, BOM и начну проектировать схемотехнику и прошивку.
+        </p>
+        <textarea class="textarea mono" id="brief-text" rows="16" style="font-size:12px; line-height:1.5;"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeBriefModal()">Закрыть</button>
+        <button class="btn btn-primary" id="btn-copy-brief">📋 Скопировать текст</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
