@@ -1,0 +1,125 @@
+﻿pin,connector,pin_num,port_def,category,modes,diag_index,max_current_a,threshold,power_rail,fuse,relay,source,reserved,app_signal,anomaly,desc_ru
+A1,A,1,F16_2,FUSE_OUT,PWR_SW,F16-5A,5.0,,VCC_SW,F16,K1A/K1B,diagram_only,False,,"Отсутствует в таблице (стр. 5–7), есть только на схеме (стр. 8)",Питание коммутируемое через F16 (5A)
+A2,A,2,GND,GND,GND,GND,15.0,,GND,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Силовая/общая земля
+A3,A,3,CAN1H_01,COMM,CAN1_H,CAN1-H 01,,,,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),"Шина CAN1 High (отвод 01, общий хаб с D1/F3/P3)"
+A4,A,4,NC,NC,NC,-,,,,,,none,False,,"Не документирован ни в таблице, ни на схеме",Не используется / не документирован
+A5,A,5,AGND,GND,AGND,AGND,,,AGND,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Аналоговая земля датчиков (опорная)
+A6,A,6,CAN1L_01,COMM,CAN1_L,CAN1-L 01,,,,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),"Шина CAN1 Low (отвод 01, общий хаб с D5/F6/P6)"
+B1,B,1,DI_4,DI,DIH/DIL,DIH/DIL 00,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 04 (High/Low)
+B2,B,2,DI_5,DI,DIH/DIL,DIH/DIL 01,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 05 (High/Low)
+B3,B,3,DI_6,DI,DIH/DIL,DIH/DIL 02,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 06 (High/Low)
+B4,B,4,DI_7,DI,DIH/DIL,DIH/DIL 03,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 07 (High/Low)
+B5,B,5,CAN2L,COMM,CAN2_L,CAN2-L 00,,,,,,both,False,,,Шина CAN2 Low
+B6,B,6,CAN2H,COMM,CAN2_H,CAN2-H 00,,,,,,both,False,,,Шина CAN2 High
+B7,B,7,AIR_02,AI,DIH/DIL/AIR/AIV,AI 00,,5V/3V / 0-30kΩ / 0-5V (12-bit),,,,both,False,,На схеме индекс 00 и указан без AIV; в таблице назван AIR_02 с AIV,"Резистивный/аналоговый вход (0–30 кОм, 0–5В, DIH/DIL)"
+B8,B,8,AI_01,AI,DIH/DIL/AIC/AIV,AI 02,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,False,,,Аналоговый вход 01 (4–20мА / 0–5В / DI)
+B9,B,9,AI_02,AI,DIH/DIL/AIC/AIV,AI 03,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,False,,,Аналоговый вход 02 (4–20мА / 0–5В / DI)
+B10,B,10,AI_03,AI,DIH/DIL/AIC/AIV,AI 04,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,False,,,Аналоговый вход 03 (4–20мА / 0–5В / DI)
+B11,B,11,AI_04,AI,DIH/DIL/AIC/AIV,AI 05,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,False,,,Аналоговый вход 04 (4–20мА / 0–5В / DI)
+B12,B,12,DI_8,DI,DIH/DIL,DIH/DIL 04,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 08 (High/Low)
+B13,B,13,DI_9,DI,DIH/DIL,DIH/DIL 05,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 09 (High/Low)
+B14,B,14,DI_10,DI,DIH/DIL,DIH/DIL 06,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 10 (High/Low)
+B15,B,15,DI_11,DI,DIH/DIL,DIH/DIL 07,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 11 (High/Low)
+B16,B,16,DI_12,DI,DIH/DIL,DIH/DIL 08,,DIH:5V / DIL:2.2V,,,,both,False,,,Дискретный вход 12 (High/Low)
+B17,B,17,Shortcircuit_R3,TERM,CAN_TERM_120R,120R_B_1,,120 Ω,,,,both,False,,,Вывод 1 встроенного резистора 120 Ом (для терминации CAN2)
+B18,B,18,Shortcircuit_R4,TERM,CAN_TERM_120R,120R_B_2,,120 Ω,,,,both,False,,,Вывод 2 встроенного резистора 120 Ом (для терминации CAN2)
+B19,B,19,AI_08,AI,DIH/DIL/AIC/AIV,AI 06,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,True,,Помечен reserved; обратный порядок индексов vs B21/B22,Аналоговый вход 08 (резерв)
+B20,B,20,AI_07,AI,DIH/DIL/AIC/AIV,AI 07,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,True,,Помечен reserved; обратный порядок индексов vs B21/B22,Аналоговый вход 07 (резерв)
+B21,B,21,AI_06,AI,DIH/DIL/AIC/AIV,AI 08,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,False,,,Аналоговый вход 06 (4–20мА / 0–5В / DI)
+B22,B,22,AI_05,AI,DIH/DIL/AIC/AIV,AI 09,,5V/3V / 4-20mA / 0-5V (12-bit),,,,both,False,,,Аналоговый вход 05 (4–20мА / 0–5В / DI)
+C1,C,1,K3_86_ECU_CTR,RELAY_COIL,RELAY_COIL_LS,K3-coil,0.5,Low-side trigger to GND,VCC_CONST,F3,K3,both,False,,,Управление обмоткой реле K3 (подтянуть к GND; верх обмотки на F3-30A)
+C2,C,2,DI3,DI,DIH,DIH 09,,DIH:3.5V (only High),,,,both,False,,,"Дискретный вход 03 (только активный High, порог 3.5В)"
+C3,C,3,K10_87,RELAY_OUT,RELAY_NO,K10-20A,5.0,,VCC_CONST,F19,K10,both,False,,"В таблице порт K10_87, а функция ошибочно KA10-30. Предохранитель F19=5A при реле 20A","Силовой выход реле K10 (через F19-5A, упр. МК)"
+C4,C,4,PI/DI_1,PI,DIH/DIL/PI,PI 00,,5V/2.2V / 0-1kHz(2.4V),,,,both,False,,,Частотно-импульсный / дискретный вход (0–1 кГц)
+C5,C,5,DOUT_34,BIDIR,DIH/DIL/PI/DOH,IO 00,4.0,5V/2.1V / 0-1kHz(2.3V) / 4A,VCC_SW,,K1A/K1B,both,False,,,Двунаправленный канал IO 00 (DOH 4A или DI/PI)
+C6,C,6,AIR01,AI,DIH/DIL/AIR/AIV,AI 01,,5V/3.0V / 0-30kΩ / 0-5V (12-bit),,,,both,False,,На схеме индекс 01 и без AIV; в таблице AIR01 с AIV,"Резистивный/аналоговый вход 01 (0–30 кОм, 0–5В, DIH/DIL)"
+C7,C,7,DI1,DI,DIH,DIH 10,,DIH:3.5V (only High),,,,both,False,,,"Дискретный вход 01 (только активный High, порог 3.5В)"
+C8,C,8,K3_87_ECU_PWR,RELAY_OUT,RELAY_NO,K3-20A,20.0,,VCC_CONST,F3,K3,both,False,,ОПАСНО: предохранитель F3=30A превышает номинал реле K3=20A!,"Выход реле K3 (питание внешнего ECU, через F3-30A)"
+C9,C,9,DI2,DI,DIH,DIH 11,,DIH:3.4V (only High),,,,both,False,,,"Дискретный вход 02 (только активный High, порог 3.4В)"
+C10,C,10,K2_87,RELAY_OUT,RELAY_NO,K2-40A,30.0,,VCC_CONST,F2,K2,both,False,,,"Силовой выход реле K2-40A (через F2-30A, упр. МК)"
+C11,C,11,5V/10V_OUT,VREF,VOUT_5V/VOUT_10V,VOUT,3.0,"5V or 10V, Imax=3A",VCC_SW,,K1A/K1B,both,False,,"Не указано, как переключать 5В/10В (программно или перемычкой); уточнить Imax=3A",Опорное питание датчиков 5В / 10В (до 3A)
+C12,C,12,DOUT_01,DOH,DOH,DOH 00,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 00 (табл. DOH---01, 4A, диаг. КЗ/обрыв)"
+C13,C,13,DOUT_35,BIDIR,DIH/DIL/PI/DOH,IO 01,4.0,5V/4.1V / 0-1kHz(5.1V) / 4A,VCC_SW,,K1A/K1B,both,False,,Опечатка в таблице: 'Pl' вместо 'PI',Двунаправленный канал IO 01 (DOH 4A или DI/PI)
+C14,C,14,DOUT_33,BIDIR,DIH/DIL/PI/DOH,IO 02,4.0,5V/4.0V / 0-1kHz(5V) / 4A,VCC_SW,,K1A/K1B,both,False,,,Двунаправленный канал IO 02 (DOH 4A или DI/PI)
+D1,D,1,CAN1H,COMM,CAN1_H,CAN1-H 00,,,,,,both,False,,,Шина CAN1 High (основной порт 00)
+D2,D,2,F18_2,FUSE_OUT,PWR_SW,F18-5A,5.0,,VCC_SW,F18,K1A/K1B,both,False,,,Питание коммутируемое через F18 (5A)
+D3,D,3,F8_1,RELAY_IN,RELAY_COM_DRY,F8-10A,10.0,,EXT_DRY,F8,K8,both,False,,,Вход сухого контакта реле K8-40A (через F8-10A)
+D4,D,4,K8_86,RELAY_COIL,RELAY_COIL_DRY,K8-coil-,0.5,Isolated coil,EXT_DRY,,K8,both,False,,,"Вывод обмотки реле K8 (изолирован, пара к D12)"
+D5,D,5,CAN1L,COMM,CAN1_L,CAN1-L 00,,,,,,both,False,,,Шина CAN1 Low (основной порт 00)
+D6,D,6,Shortcircuit_R1,TERM,CAN_TERM_120R,120R_D_1,,120 Ω,,,,both,False,,,Вывод 1 встроенного резистора 120 Ом (для терминации CAN1)
+D7,D,7,F10_2,FUSE_OUT,PWR_CONST,F10-30A,30.0,,VCC_CONST,F10,,both,False,,,Постоянное питание KL30 через F10 (30A)
+D8,D,8,NC,NC,NC,-,,,,,,both,False,,,Не используется
+D9,D,9,F13_2,FUSE_OUT,PWR_SW,F13-15A,15.0,,VCC_SW,F13,K1A/K1B,both,False,,,Питание коммутируемое через F13 (15A)
+D10,D,10,K8_87,RELAY_OUT,RELAY_NO_DRY,K8-40A,10.0,,EXT_DRY,F8,K8,both,False,,Ограничен предохранителем F8=10A при реле 40A,Выход сухого контакта реле K8-40A
+D11,D,11,Shortcircuit_R2,TERM,CAN_TERM_120R,120R_D_2,,120 Ω,,,,both,False,,,Вывод 2 встроенного резистора 120 Ом (для терминации CAN1)
+D12,D,12,F8a_1,RELAY_COIL,RELAY_COIL_DRY,F8a-2A,2.0,Isolated coil via F8a-2A,EXT_DRY,F8a,K8,both,False,,,"Вывод обмотки реле K8 через F8a (2A), пара к D4"
+E1,E,1,GND,PWR_MAIN,GND_MAIN,E1 (-),250.0,"M8, max torque 9 N·m",GND,,,both,False,,Соблюдать момент затяжки REDCUBE M8 <= 9 N·m,Главный силовой минус АКБ (KL31)
+E3,E,3,24VCC,PWR_MAIN,VCC_MAIN,E3 (+),50.0,"9~36V (макс 36V), M8 <= 9 N·m",VCC_CONST,FU,,both,False,,КРИТИЧНО: нет защиты от переполюсовки! На реальном фото S/N 0010637A0310 установлены реле 12V (HFV16 12-H1TY-R)! На схеме общий FU-50A при клемме 250A,Главный силовой плюс АКБ (KL30) — ПРОВЕРИТЬ 12V vs 24V!
+F1,F,1,F15_2,FUSE_OUT,PWR_SW,F15-5A,5.0,,VCC_SW,F15,K1A/K1B,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Питание коммутируемое через F15 (5A)
+F2,F,2,GND,GND,GND,GND,15.0,,GND,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Силовая/общая земля
+F3,F,3,CAN1H_02,COMM,CAN1_H,CAN1-H 02,,,,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Шина CAN1 High (отвод 02)
+F4,F,4,IGN_WAKE_KL15,WAKE,KL15_WAKE,F1-5A->K1A,5.0,High-side coil trigger,VCC_CONST,F1,K1A,diagram_only,False,,КРИТИЧНО: главный вход зажигания/пробуждения (KL15 -> F1-5A -> K1A) отсутствует в таблице стр. 5–7!,Вход пробуждения / зажигания KL15 (включает реле K1A через F1-5A)
+F5,F,5,NC,NC,NC,-,,,,,,none,False,,"Не документирован ни в таблице, ни на схеме",Не используется / не документирован
+F6,F,6,CAN1L_02,COMM,CAN1_L,CAN1-L 02,,,,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Шина CAN1 Low (отвод 02)
+G1,G,1,PWMI_OUT6,PWMI,DOH/PWMI,PWMI 00,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT6 != индекс PWMI 00 (табл. 01),Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G2,G,2,PWMI_OUT5,PWMI,DOH/PWMI,PWMI 01,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT5 != индекс PWMI 01,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G3,G,3,PWMI_OUT7,PWMI,DOH/PWMI,PWMI 02,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT7 != индекс PWMI 02,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G4,G,4,PWMI_OUT3,PWMI,DOH/PWMI,PWMI 03,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT3 != индекс PWMI 03,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G5,G,5,DOUT_8,DOH,DOH,DOH 01,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 01 (табл. DOH---02, 4A)"
+G6,G,6,DOUT_4,DOH,DOH,DOH 02,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 02 (табл. DOH---03, 4A)"
+G7,G,7,DOUT_3,DOH,DOH,DOH 03,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 03 (табл. DOH---04, 4A)"
+G8,G,8,DOUT_14,DOH,DOH,DOH 04,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 04 (табл. DOH---05, 4A)"
+G9,G,9,DOUT_11,DOH,DOH,DOH 05,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 05 (табл. DOH---06, 4A)"
+G10,G,10,H2_A,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 00,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,"Пара H2 = (G10, G13) охватывает H1 = (G11, G12)",Полумост H2 плечо A (DOH/DOL/PWM)
+G11,G,11,H1_A,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 01,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,,Полумост H1 плечо A (DOH/DOL/PWM)
+G12,G,12,H1_B,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 02,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,,Полумост H1 плечо B (DOH/DOL/PWM)
+G13,G,13,H2_B,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 03,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,"Пара H2 = (G10, G13)",Полумост H2 плечо B (DOH/DOL/PWM)
+G14,G,14,PWMI_OUT1,PWMI,DOH/PWMI,PWMI 04,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT1 != индекс PWMI 04,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G15,G,15,PWMI_OUT2,PWMI,DOH/PWMI,PWMI 05,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT2 != индекс PWMI 05,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G16,G,16,PWMI_OUT8,PWMI,DOH/PWMI,PWMI 06,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT8 != индекс PWMI 06,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G17,G,17,DOUT_7,DOH,DOH,DOH 06,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 06 (табл. DOH---07, 4A)"
+G18,G,18,PWMI_OUT4,PWMI,DOH/PWMI,PWMI 07,4.0,DOH:4A / PWMI:0.1-1A,VCC_SW,,K1A/K1B,both,False,,Имя PWMI_OUT4 != индекс PWMI 07,Пропорциональный токовый выход / DOH (0.1–1A / 4A)
+G19,G,19,DOUT_9,DOH,DOH,DOH 07,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 07 (табл. DOH---08, 4A)"
+G20,G,20,DOUT_10,DOH,DOH,DOH 08,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 08 (табл. DOH---09, 4A)"
+G21,G,21,DOUT_6,DOH,DOH,DOH 09,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 09 (табл. DOH---10, 4A)"
+G22,G,22,DOUT_5,DOH,DOH,DOH 10,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 10 (табл. DOH---11, 4A)"
+G23,G,23,H3_A,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 04,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,"Чередование: H3=(G23,G25), H4=(G24,G26)",Полумост H3 плечо A (DOH/DOL/PWM)
+G24,G,24,H4_A,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 05,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,"Чередование: H4=(G24,G26)",Полумост H4 плечо A (DOH/DOL/PWM)
+G25,G,25,H3_B,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 06,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,"Чередование: H3=(G23,G25)",Полумост H3 плечо B (DOH/DOL/PWM)
+G26,G,26,H4_B,HBRIDGE,DOH/DOL/PWM/H_BRIDGE,HBR 07,4.0,DOH:4A / DOL:3.6A / PWM:4A,VCC_SW,,K1A/K1B,both,False,,"Чередование: H4=(G24,G26)",Полумост H4 плечо B (DOH/DOL/PWM)
+H1,H,1,K5-87,RELAY_OUT,RELAY_NO,K5-20A,10.0,,VCC_CONST,F5,K5,both,False,,На схеме обмотки K4 и K5 соединены параллельно на один канал управления МК!,Силовой выход реле K5-20A (через F5-10A)
+H2,H,2,NC,NC,NC,-,,,,,,both,False,,,Не используется
+H3,H,3,F7a_1,RELAY_COIL,RELAY_COIL_HS,F7a,2.0,High-side trigger,EXT_TRIG,F7a,K7,both,False,,"РАСХОЖДЕНИЕ: в таблице F7a=2A, на схеме F7a=5A!",Внешнее включение обмотки реле K7 (подать +VCC через F7a)
+H4,H,4,F12_2,FUSE_OUT,PWR_SW,F12-5A,5.0,,VCC_SW,F12,K1A/K1B,both,False,,,Питание коммутируемое через F12 (5A)
+H5,H,5,F14_2,FUSE_OUT,PWR_SW,F14-15A,15.0,,VCC_SW,F14,K1A/K1B,both,False,,,Питание коммутируемое через F14 (15A)
+H6,H,6,K6-87,RELAY_OUT,RELAY_NO,K6-40A,30.0,,VCC_CONST,F6,K6,both,False,,,"Силовой выход реле K6-40A (через F6-30A, упр. МК)"
+H7,H,7,K7_87,RELAY_OUT,RELAY_NO,K7-40A,25.0,,VCC_CONST,F7,K7,both,False,,,"Силовой выход реле K7-40A (через F7-25A, вкл. от H3)"
+H8,H,8,F11_2,FUSE_OUT,PWR_CONST,F11-20A,20.0,,VCC_CONST,F11,,both,False,,,Постоянное питание KL30 через F11 (20A)
+H9,H,9,F9_2,FUSE_OUT,PWR_CONST,F9-10A,10.0,,VCC_CONST,F9,,both,False,,,Постоянное питание KL30 через F9 (10A)
+H10,H,10,K4-87,RELAY_OUT,RELAY_NO,K4-20A,10.0,,VCC_CONST,F4,K4,both,False,,На схеме обмотки K4 и K5 соединены параллельно на один канал управления МК!,Силовой выход реле K4-20A (через F4-10A)
+K1,K,1,DOUT_22,DOH,DOH,DOH 11,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 11 (табл. DOH---12, 4A)"
+K2,K,2,DOUT_13,DOH,DOH,DOH 12,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 12 (табл. DOH---13, 4A)"
+K3,K,3,DOUT_24,DOH,DOH,DOH 13,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 13 (табл. DOH---14, 4A)"
+K4,K,4,DOUT_23,DOH,DOH,DOH 14,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 14 (табл. DOH---15, 4A)"
+K5,K,5,DOUT_17,DOH,DOH,DOH 15,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 15 (табл. DOH---16, 4A)"
+K6,K,6,DOUT_20,DOH,DOH,DOH 16,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 16 (табл. DOH---17, 4A)"
+K7,K,7,DOUT_19,DOH,DOH,DOH 17,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 17 (табл. DOH---18, 4A)"
+K8,K,8,DOUT_27,DOH,DOH,DOH 18,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 18 (табл. DOH---19, 4A)"
+K9,K,9,DOUT_12,DOH,DOH,DOH 19,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 19 (табл. DOH---20, 4A)"
+K10,K,10,DOUT_21,DOH,DOH,DOH 20,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 20 (табл. DOH---21, 4A)"
+K11,K,11,DOUT_15,DOH,DOH,DOH 21,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 21 (табл. DOH---22, 4A)"
+K12,K,12,NC,NC,NC,-,,,,,,both,False,,В таблице пропущен номер DOH---23 (после K11=22 идёт K13=24),Не используется (пропуск DOH---23)
+K13,K,13,DOUT_16,DOH,DOH,DOH 22,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,Сдвиг нумерации: табл. DOH---24 = схема DOH 22,"Дискретный выход DOH 22 (табл. DOH---24, 4A)"
+K14,K,14,DOUT_26,DOH,DOH,DOH 23,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 23 (табл. DOH---25, 4A)"
+K15,K,15,DOUT_25,DOH,DOH,DOH 24,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 24 (табл. DOH---26, 4A)"
+K16,K,16,DOUT_2,DOH,DOH,DOH 25,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 25 (табл. DOH---27, 4A)"
+K17,K,17,DOUT_18,DOH,DOH,DOH 26,4.0,High-side 4A,VCC_SW,,K1A/K1B,both,False,,,"Дискретный выход DOH 26 (табл. DOH---28, 4A)"
+K18,K,18,DOUT_36,BIDIR,DIH/DIL/PI/DOH,IO 03,4.0,5V/4.4V / 0-1kHz(5V) / 4A,VCC_SW,,K1A/K1B,both,True,,Помечен reserved; опечатка 'Pl' вместо 'PI',"Двунаправленный канал IO 03 (резерв, DOH 4A или DI/PI)"
+K19,K,19,RS232_TX,COMM,RS232_TX,RS232-TX 00,,,,,,diagram_only,False,,"Отсутствует в таблице (стр. 5–7), есть только на схеме (стр. 8)",RS232 передача (TX)
+K20,K,20,RS232_RX,COMM,RS232_RX,RS232-RX 00,,,,,,diagram_only,False,,"Отсутствует в таблице (стр. 5–7), есть только на схеме (стр. 8)",RS232 приём (RX)
+P1,P,1,F17_2,FUSE_OUT,PWR_SW,F17-5A,5.0,,VCC_SW,F17,K1A/K1B,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Питание коммутируемое через F17 (5A)
+P2,P,2,GND,GND,GND,GND,15.0,,GND,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),Силовая/общая земля
+P3,P,3,CAN1H_03,COMM,CAN1_H,CAN1-H 03,,,,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),"Шина CAN1 High (отвод 03, сервисный)"
+P4,P,4,NC,NC,NC,-,,,,,,none,False,,"Не документирован ни в таблице, ни на схеме",Не используется / не документирован
+P5,P,5,NC,NC,NC,-,,,,,,none,False,,"Не документирован ни в таблице, ни на схеме",Не используется / не документирован
+P6,P,6,CAN1L_03,COMM,CAN1_L,CAN1-L 03,,,,,,diagram_only,False,,Отсутствует в таблице (стр. 5–7),"Шина CAN1 Low (отвод 03, сервисный)"

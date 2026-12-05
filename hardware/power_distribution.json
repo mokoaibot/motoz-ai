@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "note": "Reconciled from Page 8 Electrical Block Diagram vs Pages 5-7 table",
+    "total_fuses": 22,
+    "total_relays": 10,
+    "note_k9": "K9 is skipped in manufacturer numbering (K1A, K1B, K2..K8, K10)"
+  },
+  "fuses": [
+    {
+      "id": "FU",
+      "rating_a": 50,
+      "table_rating_a": null,
+      "rail": "MAIN_INPUT",
+      "feeds": "VCC_CONST & K1A/K1B",
+      "pin": "E3",
+      "warn": "Клемма M8 на 250A, сумма нижних предохранителей 277A, но общий FU указан 50A — уточнить на плате!"
+    },
+    {
+      "id": "F1",
+      "rating_a": 5,
+      "table_rating_a": null,
+      "rail": "EXT_WAKE",
+      "feeds": "K1A coil",
+      "pin": "F4",
+      "warn": "Отсутствует в таблице стр. 5–7"
+    },
+    {
+      "id": "F2",
+      "rating_a": 30,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K2-40A contact",
+      "pin": "C10",
+      "warn": ""
+    },
+    {
+      "id": "F3",
+      "rating_a": 30,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K3-20A contact+coil",
+      "pin": "C8/C1",
+      "warn": "КРИТИЧНО: F3 (30A) > K3 (20A)! Нарушена координация защиты"
+    },
+    {
+      "id": "F4",
+      "rating_a": 10,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K4-20A contact",
+      "pin": "H10",
+      "warn": ""
+    },
+    {
+      "id": "F5",
+      "rating_a": 10,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K5-20A contact",
+      "pin": "H1",
+      "warn": ""
+    },
+    {
+      "id": "F6",
+      "rating_a": 30,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K6-40A contact",
+      "pin": "H6",
+      "warn": ""
+    },
+    {
+      "id": "F7",
+      "rating_a": 25,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K7-40A contact",
+      "pin": "H7",
+      "warn": ""
+    },
+    {
+      "id": "F7a",
+      "rating_a": 5,
+      "table_rating_a": 2,
+      "rail": "EXT_TRIG",
+      "feeds": "K7-40A coil",
+      "pin": "H3",
+      "warn": "РАСХОЖДЕНИЕ: схема 5A vs таблица 2A"
+    },
+    {
+      "id": "F8",
+      "rating_a": 10,
+      "table_rating_a": 10,
+      "rail": "EXT_DRY",
+      "feeds": "K8-40A contact",
+      "pin": "D3->D10",
+      "warn": ""
+    },
+    {
+      "id": "F8a",
+      "rating_a": 2,
+      "table_rating_a": 2,
+      "rail": "EXT_DRY",
+      "feeds": "K8-40A coil",
+      "pin": "D12",
+      "warn": ""
+    },
+    {
+      "id": "F9",
+      "rating_a": 10,
+      "table_rating_a": 10,
+      "rail": "VCC_CONST",
+      "feeds": "Direct out H9",
+      "pin": "H9",
+      "warn": ""
+    },
+    {
+      "id": "F10",
+      "rating_a": 30,
+      "table_rating_a": 30,
+      "rail": "VCC_CONST",
+      "feeds": "Direct out D7",
+      "pin": "D7",
+      "warn": ""
+    },
+    {
+      "id": "F11",
+      "rating_a": 20,
+      "table_rating_a": 20,
+      "rail": "VCC_CONST",
+      "feeds": "Direct out H8",
+      "pin": "H8",
+      "warn": ""
+    },
+    {
+      "id": "F12",
+      "rating_a": 5,
+      "table_rating_a": 5,
+      "rail": "VCC_SW",
+      "feeds": "Switched out H4",
+      "pin": "H4",
+      "warn": ""
+    },
+    {
+      "id": "F13",
+      "rating_a": 15,
+      "table_rating_a": 15,
+      "rail": "VCC_SW",
+      "feeds": "Switched out D9",
+      "pin": "D9",
+      "warn": ""
+    },
+    {
+      "id": "F14",
+      "rating_a": 15,
+      "table_rating_a": 15,
+      "rail": "VCC_SW",
+      "feeds": "Switched out H5",
+      "pin": "H5",
+      "warn": ""
+    },
+    {
+      "id": "F15",
+      "rating_a": 5,
+      "table_rating_a": null,
+      "rail": "VCC_SW",
+      "feeds": "Switched out F1",
+      "pin": "F1",
+      "warn": "Отсутствует в таблице"
+    },
+    {
+      "id": "F16",
+      "rating_a": 5,
+      "table_rating_a": null,
+      "rail": "VCC_SW",
+      "feeds": "Switched out A1",
+      "pin": "A1",
+      "warn": "Отсутствует в таблице"
+    },
+    {
+      "id": "F17",
+      "rating_a": 5,
+      "table_rating_a": null,
+      "rail": "VCC_SW",
+      "feeds": "Switched out P1",
+      "pin": "P1",
+      "warn": "Отсутствует в таблице"
+    },
+    {
+      "id": "F18",
+      "rating_a": 5,
+      "table_rating_a": 5,
+      "rail": "VCC_SW",
+      "feeds": "Switched out D2",
+      "pin": "D2",
+      "warn": ""
+    },
+    {
+      "id": "F19",
+      "rating_a": 5,
+      "table_rating_a": null,
+      "rail": "VCC_CONST",
+      "feeds": "K10-20A contact",
+      "pin": "C3",
+      "warn": "Реле 20A, предохранитель 5A"
+    }
+  ],
+  "relays": [
+    {
+      "id": "K1A",
+      "contact_a": 20,
+      "control": "EXT_HS",
+      "coil_pin": "F4 (via F1-5A)",
+      "fuse": "FU",
+      "out_pin": "VCC_SW bus",
+      "shared_with": "",
+      "desc_ru": "Главное реле пробуждения (включается ключом KL15 на F4)"
+    },
+    {
+      "id": "K1B",
+      "contact_a": 20,
+      "control": "MCU",
+      "coil_pin": "Internal MCU",
+      "fuse": "FU",
+      "out_pin": "VCC_SW bus",
+      "shared_with": "",
+      "desc_ru": "Реле самоудержания питания (Power-Hold / After-Run save to FRAM)"
+    },
+    {
+      "id": "K2",
+      "contact_a": 40,
+      "control": "MCU",
+      "coil_pin": "Internal MCU",
+      "fuse": "F2",
+      "out_pin": "C10",
+      "shared_with": "",
+      "desc_ru": "Силовое реле (F2=30A -> C10)"
+    },
+    {
+      "id": "K3",
+      "contact_a": 20,
+      "control": "EXT_LS",
+      "coil_pin": "C1 (to GND)",
+      "fuse": "F3",
+      "out_pin": "C8",
+      "shared_with": "",
+      "desc_ru": "Реле питания ECU (внешнее Low-Side упр. на C1). ⚠️ F3=30A > 20A!"
+    },
+    {
+      "id": "K4",
+      "contact_a": 20,
+      "control": "MCU",
+      "coil_pin": "Internal MCU",
+      "fuse": "F4",
+      "out_pin": "H10",
+      "shared_with": "K5",
+      "desc_ru": "Реле (F4=10A -> H10). ⚠️ Общая линия управления МК с K5!"
+    },
+    {
+      "id": "K5",
+      "contact_a": 20,
+      "control": "MCU",
+      "coil_pin": "Internal MCU",
+      "fuse": "F5",
+      "out_pin": "H1",
+      "shared_with": "K4",
+      "desc_ru": "Реле (F5=10A -> H1). ⚠️ Общая линия управления МК с K4!"
+    },
+    {
+      "id": "K6",
+      "contact_a": 40,
+      "control": "MCU",
+      "coil_pin": "Internal MCU",
+      "fuse": "F6",
+      "out_pin": "H6",
+      "shared_with": "",
+      "desc_ru": "Силовое реле (F6=30A -> H6)"
+    },
+    {
+      "id": "K7",
+      "contact_a": 40,
+      "control": "EXT_HS",
+      "coil_pin": "H3 (via F7a)",
+      "fuse": "F7",
+      "out_pin": "H7",
+      "shared_with": "",
+      "desc_ru": "Силовое реле (F7=25A -> H7, внеш. High-Side упр. H3)"
+    },
+    {
+      "id": "K8",
+      "contact_a": 40,
+      "control": "EXT_DRY",
+      "coil_pin": "D12(F8a) / D4",
+      "fuse": "F8",
+      "out_pin": "D10 (in D3)",
+      "shared_with": "",
+      "desc_ru": "Полностью изолированное сухое реле (контакт D3->D10, обм. D12-D4)"
+    },
+    {
+      "id": "K10",
+      "contact_a": 20,
+      "control": "MCU",
+      "coil_pin": "Internal MCU",
+      "fuse": "F19",
+      "out_pin": "C3",
+      "shared_with": "",
+      "desc_ru": "Реле (F19=5A -> C3). В табл. опечатка KA10-30"
+    }
+  ]
+}

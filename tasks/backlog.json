@@ -1,0 +1,110 @@
+[
+  {
+    "id": "TASK-11",
+    "sprint": "Sprint 0 · Discovery (Трактор)",
+    "priority": "P0",
+    "status": "DONE",
+    "owner": "Lead Dev",
+    "title": "Подготовить бриф / опросный лист заказчика для трактора (.docx + веб-анкета)",
+    "detail": "Готово: docs/06_CUSTOMER_BRIEF_TRACTOR.docx + вкладка «Бриф (Трактор)» (10 вопросов для Telegram + 8 полных блоков + шаблон ведомости нагрузок)."
+  },
+  {
+    "id": "TASK-12",
+    "sprint": "Sprint 0 · Discovery (Трактор)",
+    "priority": "P0",
+    "status": "READY",
+    "owner": "User -> Customer",
+    "title": "Отправить бриф заказчику и провести первичный созвон (6 P0-вопросов)",
+    "detail": "Зафиксировать ответы во вкладке «Бриф (Трактор)» → нажать «В Конструктор» → передать сводку Главному разработчику."
+  },
+  {
+    "id": "TASK-01",
+    "sprint": "Sprint 0 · Safety & RFI",
+    "priority": "P0",
+    "status": "READY",
+    "owner": "Hardware / User",
+    "title": "Подтвердить рабочее напряжение образца S/N 0010637A0310 (12V vs 24V)",
+    "detail": "Связано с AUD-001: под крышкой реле Hongfa HFV16 12-H1TY-R (12V). Без ответа НЕ подавать 24V!"
+  },
+  {
+    "id": "TASK-02",
+    "sprint": "Sprint 0 · Safety & RFI",
+    "priority": "P0",
+    "status": "READY",
+    "owner": "Lead Dev -> Vendor",
+    "title": "Отправить RFI-запрос в Shanghai Smart Control (tech@smartsh.com)",
+    "detail": "Запросить: BOM на 0010637A0310, SDK/CODESYS target, bootloader, распиновку ключей Pin 1, переключение 5V/10V на C11."
+  },
+  {
+    "id": "TASK-03",
+    "sprint": "Sprint 0 · Safety & RFI",
+    "priority": "P0",
+    "status": "DONE",
+    "owner": "Lead Dev",
+    "title": "Создать единый источник правды (SSOT) на все 124 пина + валидатор",
+    "detail": "Выполнено: hardware/pinout_master.json + power_distribution.json + tools/gen_bsp.py."
+  },
+  {
+    "id": "TASK-04",
+    "sprint": "Sprint 0 · Safety & RFI",
+    "priority": "P1",
+    "status": "READY",
+    "owner": "Hardware",
+    "title": "Закупить ответные разъёмы TE Connectivity и контакты (см. connector_bom.csv)",
+    "detail": "AMP MCP 2.8 (5/6/7-968970-1) + Multi-Lock 090III (936151-1) + гибриды C/D/G/H/K + наконечники M8."
+  },
+  {
+    "id": "TASK-05",
+    "sprint": "Sprint 0 · Safety & RFI",
+    "priority": "P1",
+    "status": "READY",
+    "owner": "Hardware",
+    "title": "Собрать безопасный тестовый стенд (ЛБП 12V / 1A limit + CAN-USB + RS232)",
+    "detail": "Согласно docs/03_BRINGUP_SAFETY_PROCEDURE.md. Обязательна защита от переполюсовки и тумблер KL15 на F4."
+  },
+  {
+    "id": "TASK-06",
+    "sprint": "Sprint 1 · Core Firmware",
+    "priority": "P1",
+    "status": "DONE",
+    "owner": "Lead Dev",
+    "title": "Реализовать BSP, HAL API, Power-Hold FSM (K1A/K1B) и диагностику SC/OC",
+    "detail": "Выполнено на C99 в firmware/ + 100% unit-тесты на хосте + HIL-симулятор."
+  },
+  {
+    "id": "TASK-07",
+    "sprint": "Sprint 1 · Core Firmware",
+    "priority": "P1",
+    "status": "DONE",
+    "owner": "Lead Dev",
+    "title": "Спроектировать CAN 2.0B DBC (250 kbps) и CODESYS GVL экспорт",
+    "detail": "Выполнено: can/ecore_hpc.dbc и iec61131/GVL_eCoreHPC.st."
+  },
+  {
+    "id": "TASK-08",
+    "sprint": "Sprint 1 · Core Firmware",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "owner": "User + Lead Dev",
+    "title": "Назначить прикладные сигналы машины (Signal Mapping Matrix)",
+    "detail": "Ожидает ТЗ от заказчика: какая машина/установка, перечень датчиков, соленоидов, клапанов, HMI."
+  },
+  {
+    "id": "TASK-09",
+    "sprint": "Sprint 2 · Bench Bring-up",
+    "priority": "P1",
+    "status": "BLOCKED",
+    "owner": "Lead Dev + HW",
+    "title": "Портировать hal_target.c на реальный MCU SDK / CODESYS Target",
+    "detail": "Ожидает SDK/Device Description от HYTOP (TASK-02)."
+  },
+  {
+    "id": "TASK-10",
+    "sprint": "Sprint 2 · Bench Bring-up",
+    "priority": "P2",
+    "status": "BLOCKED",
+    "owner": "HW + QA",
+    "title": "Проверить на железе: K4/K5 независимость, C11 5V/10V, терминацию 120R",
+    "detail": "Тестовые прогоны D6-D11 (CAN1), B17-B18 (CAN2), переключение K1B after-run, сохранение FRAM 8KB."
+  }
+]

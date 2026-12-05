@@ -1,0 +1,11 @@
+Interface,Manufacturer,Model_PN,Series,Pins,Qty,Rating,Sealed,Notes
+A,TE Connectivity,6-968970-1,"AMP MCP 2.8 (Key C, unsealed)",6,1,"6Pin female, max 13AWG (2.5 mm²)",No,CAN1 branch 01 + 5A switched + GND + AGND (missing from manual pp.5-7 table)
+B,TE Connectivity,936151-1,Multi-Lock 090III (unsealed),22,1,22Pin × 10A,No,"DI (9ch), AI (9ch), CAN2, 120R jumper R3/R4"
+C,TE Connectivity,368451-1,Hybrid automotive housing (unsealed),14,1,"4Pin × 40A, 10Pin × 15A",No,"Relays K2/K3/K10, DIH-only (3ch), PI/DI, 3× bidir IO, 5V/10V ref, DOH_01"
+D,TE Connectivity,936372-1,Hybrid automotive housing (unsealed),12,1,"4Pin × 40A, 8Pin × 15A",No,"CAN1 primary (00), 120R jumper R1/R2, dry relay K8, fuses F10/F13/F18"
+E,Würth Elektronik,7460719,REDCUBE Press-Fit WP-SHFU M8,2,2,"250A @ 20°C, M8 stud (max torque 9 N·m!)",No,"E1=GND (-), E3=VCC (+). Slot E2 molded on housing, unpopulated. NO reverse polarity protection!"
+F,TE Connectivity,7-968970-1,"AMP MCP 2.8 (Key D, unsealed)",6,1,"6Pin female, max 13AWG (2.5 mm²)",No,"KL15 Wake-up input F4 (F1-5A->K1A), CAN1 branch 02, F15-5A, GND (missing from table)"
+G,TE Connectivity,936098-1,Multi-Lock / Hybrid (unsealed),26,1,26Pin × 10A,No,"8× PWMI, 10× DOH, 8× H-bridge half-bridges (H1..H4)"
+H,TE Connectivity,936363-1,Hybrid automotive housing (unsealed),10,1,"4Pin × 40A, 6Pin × 15A",No,"Relays K4/K5/K6/K7, K7 coil F7a (H3), fuses F9/F11/F12/F14"
+K,TE Connectivity,368457-1,Hybrid automotive housing (unsealed),20,1,"4Pin × 40A, 16Pin × 15A",No,"16× DOH, 1× bidir IO (reserved), RS232 TX/RX (K19/K20 missing from table)"
+P,TE Connectivity,5-968970-1,"AMP MCP 2.8 (Key B, unsealed)",6,1,"6Pin female, max 13AWG (2.5 mm²)",No,CAN1 branch 03 + F17-5A + GND (missing from table; service/diag drop)
